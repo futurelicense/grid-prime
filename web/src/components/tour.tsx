@@ -60,7 +60,7 @@ export function TourLaunch({ label, variant = "button", entered = false }: { lab
               </div>
               <div className={styles.visual}><p className={styles.exampleLabel}>Illustrative walkthrough · synthetic example</p><TourScene key={step} step={step} /><div className={styles.outcome}><span>What you get</span><p>{stop.outcome}</p></div></div>
             </div>
-            <p className={styles.note}>{stop.note}</p>
+            <p className={styles.note}>{stop.note} <Link href="/simulation" onClick={() => setOpen(false)}>Watch a running simulation.</Link></p>
           </div>
           <footer className={styles.footer}>
             <div className={styles.progress} role="status" aria-live="polite" aria-atomic="true">Step {step + 1} of {STOPS.length}<span>{stop.label}</span></div>

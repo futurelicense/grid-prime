@@ -11,7 +11,7 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const isPublic = pathname === "/" || pathname === "/login";
+  const isPublic = pathname === "/" || pathname === "/login" || pathname === "/simulation";
   if (!entered && !isPublic) {
     const url = request.nextUrl.clone();
     url.pathname = "/login";

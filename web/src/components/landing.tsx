@@ -15,7 +15,7 @@ export function Landing({ entered, name }: { entered: boolean; name: string }) {
     <div className={styles.landing}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="GRID-PRIME home"><span className={styles.brandMark} aria-hidden="true">▦</span> GRID-PRIME</Link>
-        <nav aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href={destination} className={styles.smallButton}>{entered ? "Open workspace" : "Enter platform"}</Link></nav>
+        <nav aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href="/simulation">Simulation</Link><Link href={destination} className={styles.smallButton}>{entered ? "Open workspace" : "Enter platform"}</Link></nav>
       </header>
 
       <main>
@@ -24,7 +24,7 @@ export function Landing({ entered, name }: { entered: boolean; name: string }) {
             <p className={styles.eyebrow}>GRID RELIABILITY & RESOURCE PLANNING</p>
             <h1>Understand the grid.<br /><span>Plan what comes next.</span></h1>
             <p className={styles.intro}>GRID-PRIME helps planning teams model electricity demand, forecast the next day, compare resource options, and record the decisions behind a grid plan.</p>
-            <div className={styles.actions}><Link href={destination} className={styles.primary}>{entered ? `Continue, ${name}` : "Explore the platform"}</Link><TourLaunch label="Take a guided tour" variant="quiet" entered={entered} /></div>
+            <div className={styles.actions}><Link href={destination} className={styles.primary}>{entered ? `Continue, ${name}` : "Explore the platform"}</Link><Link href="/simulation" className={styles.smallButton}>Watch a simulation</Link><TourLaunch label="Take a guided tour" variant="quiet" entered={entered} /></div>
             <p className={styles.heroNote}>For researchers, grid planners, and decision reviewers.</p>
           </div>
           <div className={styles.preview} aria-label="Illustrative grid planning workflow">
