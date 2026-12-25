@@ -1,10 +1,19 @@
 import { cookies } from "next/headers";
-import { ApiError, bodyFrom, handle } from "@/lib/http";
+import { ApiError, bodyFrom, handle, readSession } from "@/lib/http";
+import { SIGNED_IN_HINT } from "@/lib/session-hint";
 import { CASES, ROLES, type CaseId, type Role } from "@/lib/types";
 
 export const dynamic = "force-dynamic";
 
 const cookie = { httpOnly: true, sameSite: "lax" as const, path: "/" };
+
+/** What the static homepage needs to greet a signed-in visitor. */
+export async function GET() {
+  return handle(async () => {
+    const { entered, name } = await readSession();
+    return { entered, name: entered ? name : "" };
+  });
+}
 
 export async function POST(request: Request) {
   return handle(async () => {
@@ -12,6 +21,7 @@ export async function POST(request: Request) {
     const jar = await cookies();
     if (input.leave) {
       jar.delete("gp_entered");
+      jar.delete(SIGNED_IN_HINT);
       jar.delete("gp_name");
       jar.delete("gp_role");
       jar.delete("gp_case");
@@ -25,6 +35,7 @@ export async function POST(request: Request) {
       jar.set("gp_case", input.caseId, cookie);
       jar.set("gp_name", name, cookie);
       jar.set("gp_entered", "1", cookie);
+      jar.set(SIGNED_IN_HINT, "1", { ...cookie, httpOnly: false });
       return { ok: true };
     }
     if (input.role) {

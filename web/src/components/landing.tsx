@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { TourLaunch } from "./tour";
+import { LandingSessionProvider, LandingTour, WorkspaceLink } from "./landing-session";
 import styles from "./landing.module.css";
 
 const stages = [
@@ -9,13 +9,13 @@ const stages = [
   { name: "Deliver", title: "Turn analysis into a recorded decision.", text: "Send the plan for human review. Capture acceptance or return, the reviewer’s rationale, and the outcomes recorded afterward.", output: "A decision with an evidence trail", icon: "✓" },
 ];
 
-export function Landing({ entered, name }: { entered: boolean; name: string }) {
-  const destination = entered ? "/case" : "/login";
+export function Landing() {
   return (
+    <LandingSessionProvider>
     <div className={styles.landing}>
       <header className={styles.header}>
         <Link href="/" className={styles.brand} aria-label="GRID-PRIME home"><span className={styles.brandMark} aria-hidden="true">▦</span> GRID-PRIME</Link>
-        <nav aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href="/simulation">Simulation</Link><Link href={destination} className={styles.smallButton}>{entered ? "Open workspace" : "Enter platform"}</Link></nav>
+        <nav aria-label="Main navigation"><a href="#capabilities">Capabilities</a><a href="#how-it-works">How it works</a><Link href="/simulation">Simulation</Link><WorkspaceLink className={styles.smallButton} signedOutLabel="Enter platform" signedInLabel="Open workspace" /></nav>
       </header>
 
       <main>
@@ -24,7 +24,7 @@ export function Landing({ entered, name }: { entered: boolean; name: string }) {
             <p className={styles.eyebrow}>GRID RELIABILITY & RESOURCE PLANNING</p>
             <h1>Understand the grid.<br /><span>Plan what comes next.</span></h1>
             <p className={styles.intro}>GRID-PRIME helps planning teams model electricity demand, forecast the next day, compare resource options, and record the decisions behind a grid plan.</p>
-            <div className={styles.actions}><Link href={destination} className={styles.primary}>{entered ? `Continue, ${name}` : "Explore the platform"}</Link><Link href="/simulation" className={styles.smallButton}>Watch a simulation</Link><TourLaunch label="Take a guided tour" variant="quiet" entered={entered} /></div>
+            <div className={styles.actions}><WorkspaceLink className={styles.primary} signedOutLabel="Explore the platform" signedInLabel="Continue" greet /><Link href="/simulation" className={styles.smallButton}>Watch a simulation</Link><LandingTour label="Take a guided tour" variant="quiet" /></div>
             <p className={styles.heroNote}>For researchers, grid planners, and decision reviewers.</p>
           </div>
           <div className={styles.preview} aria-label="Illustrative grid planning workflow">
@@ -57,15 +57,16 @@ export function Landing({ entered, name }: { entered: boolean; name: string }) {
         </section>
 
         <section id="how-it-works" className={styles.workflow}>
-          <div><p className={styles.eyebrow}>FROM QUESTION TO EVIDENCE</p><h2>“Which resource plan meets our needs and our budget?”</h2><p>Use GRID-PRIME to structure that question, test the assumptions, and keep the reasoning available for the next person.</p><TourLaunch label="See the workflow" entered={entered} /></div>
+          <div><p className={styles.eyebrow}>FROM QUESTION TO EVIDENCE</p><h2>“Which resource plan meets our needs and our budget?”</h2><p>Use GRID-PRIME to structure that question, test the assumptions, and keep the reasoning available for the next person.</p><LandingTour label="See the workflow" /></div>
           <ol className={styles.flowList}><li><strong>Start with a case</strong><p>Explore the reference case with three research zones and labeled synthetic hours, or create a blank case.</p></li><li><strong>Run the analysis</strong><p>File demand observations, produce a forecast, and compare portfolios against the budget and reserve you set.</p></li><li><strong>Review and follow through</strong><p>Use analyst, reviewer, and program-manager seats to record the plan, the decision, and subsequent observations.</p></li></ol>
         </section>
 
         <section className={styles.boundary}><span aria-hidden="true">⊞</span><div><h2>Built for planning and research.</h2><p>This research platform uses public and synthetic evidence for analytical decision support. Results depend on the data and assumptions in each case; the platform does not control grid equipment or dispatch generation.</p></div></section>
 
-        <section className={styles.finalCta}><p className={styles.eyebrow}>PUT THE WORKFLOW TO WORK</p><h2>Make your next grid plan<br />easier to examine.</h2><p>Start with the example. Follow the evidence. Record the decision.</p><Link href={destination} className={styles.primary}>{entered ? "Return to your workspace" : "Open your first case"}</Link></section>
+        <section className={styles.finalCta}><p className={styles.eyebrow}>PUT THE WORKFLOW TO WORK</p><h2>Make your next grid plan<br />easier to examine.</h2><p>Start with the example. Follow the evidence. Record the decision.</p><WorkspaceLink className={styles.primary} signedOutLabel="Open your first case" signedInLabel="Return to your workspace" /></section>
       </main>
       <footer className={styles.footer}><Link href="/" className={styles.brand}>GRID-PRIME</Link><p>Model · Predict · Optimize · Deliver</p><a href="#capabilities">Explore capabilities</a></footer>
     </div>
+    </LandingSessionProvider>
   );
 }
