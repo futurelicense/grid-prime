@@ -31,5 +31,5 @@ export function middleware(request: NextRequest) {
 
 export const config = {
   // Skips the static homepage and /simulation, which are public: middleware there only costs CPU.
-  matcher: ["/((?!_next/static|_next/image|favicon.ico|simulation$).+)"],
+  matcher: ["/((?!_next/static|_next/image|favicon.ico|robots.txt|simulation$).+)"],
 };
